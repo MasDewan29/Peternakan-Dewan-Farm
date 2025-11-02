@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dewan Farm | Peternakan Domba Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & Global */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f5f5f5;color:#2e2e2e;scroll-behavior:smooth;overflow-x:hidden;}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#e0f2f1,#ffffff,#b2dfdb);z-index:-1;}
+h2.section-title{text-align:center;font-size:32px;margin-bottom:25px;color:#00796b;position:relative;}
+h2.section-title::after{content:"";width:70px;height:3px;background:#00796b;display:block;margin:15px auto;border-radius:2px;}
+section{min-height:100vh;padding:100px 20px 60px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transform:translateY(50px);transition:1s ease-out;}
+section.visible{opacity:1;transform:translateY(0);}
+p{max-width:900px;text-align:center;font-size:17px;line-height:1.8;color:#004d40;}
+
+/* Navbar */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:rgba(0,77,64,0.95);color:white;position:fixed;width:100%;top:0;z-index:1000;backdrop-filter:blur(8px);}
+nav h1{font-size:28px;font-weight:700;cursor:pointer;color:#ffe082;}
+#nav-links{display:flex;list-style:none;gap:25px;}
+#nav-links li{cursor:pointer;transition:0.3s;color:white;font-weight:600;}
+#nav-links li:hover{color:#ffd54f;transform:scale(1.1);}
+#hamburger{display:none;font-size:28px;cursor:pointer;user-select:none;color:white;}
+
+/* Produk */
+.products-container{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.product-card{background:white;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.12);overflow:hidden;width:200px;cursor:pointer;display:flex;flex-direction:column;transition:transform 0.4s;}
+.product-card:hover{transform:translateY(-6px);}
+.product-card img{width:100%;height:170px;object-fit:cover;}
+.product-card .info{padding:12px;flex-grow:1;}
+.product-card .info h3{font-size:19px;color:#004d40;margin-bottom:6px;}
+.product-card .info p{margin:4px 0;font-size:13px;}
+.product-card .info .price{font-weight:700;color:#f57c00;}
+.product-card .info .stock{color:green;}
+.product-card .info .stars{color:#ffb400;font-size:14px;}
+.product-card .wa-link{margin-top:auto;text-align:center;}
+.product-card .wa-link a{display:inline-block;padding:8px 12px;background:#25D366;color:white;border-radius:8px;font-weight:600;transition:0.3s;font-size:13px;text-decoration:none;}
+.product-card .wa-link a:hover{background:#128C7E;transform:scale(1.05);}
+
+/* Garansi */
+.guarantees{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px;}
+.guarantee-card{background:#ffffff;padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08);cursor:pointer;font-size:13px;color:#2e2e2e;text-align:center;transition:transform 0.3s;}
+.guarantee-card:hover{transform:translateY(-4px);}
+
+/* Testimoni */
+.testimonials-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px;}
+.testimonial-card{background:#e0f2f1;padding:15px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,0.12);cursor:pointer;font-size:13px;text-align:center;transition:transform 0.3s;}
+.testimonial-card:hover{transform:translateY(-4px);}
+.testimonial-card p{font-style:italic;margin-bottom:5px;}
+.testimonial-card h4{font-weight:700;color:#00796b;font-size:12px;}
+
+/* FAQ */
+.faq-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px;}
+.faq-item{background:white;padding:12px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+.faq-item h4{cursor:pointer;color:#00796b;transition:0.3s;font-size:13px;}
+.faq-item h4:hover{color:#004d40;}
+.faq-item p{margin-top:5px;display:none;font-size:13px;line-height:1.4;}
+
+/* Form */
+form{background:rgba(255,255,255,0.95);padding:20px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.15);max-width:600px;width:100%;margin:0 auto;}
+form .form-group{margin-bottom:12px;}
+form label{display:block;margin-bottom:5px;font-weight:600;font-size:13px;}
+form input, form select, form textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;transition:0.3s;font-size:13px;}
+form input:focus, form select:focus, form textarea:focus{border-color:#00796b;outline:none;box-shadow:0 0 10px rgba(0,121,107,0.2);}
+form button{padding:12px;background:#00796b;color:white;border:none;border-radius:10px;font-size:14px;cursor:pointer;transition:0.3s;width:100%;}
+form button:hover{background:#004d40;transform:scale(1.05);}
+
+/* Footer */
+footer{background:#00796b;color:white;text-align:center;padding:25px;font-size:16px;position:relative;z-index:10;}
+
+/* Responsive */
+@media(max-width:768px){
+  h2.section-title{font-size:28px;}
+  section p{font-size:16px;}
+  .product-card{width:90%;}
+  .testimonial-card{width:90%;}
+  .faq-container{grid-template-columns:1fr;}
+  form{max-width:90%;}
+  #nav-links{position:fixed;top:0;right:-100%;height:100vh;width:220px;background:rgba(0,77,64,0.97);flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:0.3s;}
+  #nav-links.show{right:0;}
+  #hamburger{display:block;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+<h1 onclick="scrollToSection('profil')">Dewan Farm </h1>
+<ul id="nav-links">
+<li onclick="scrollToSection('profil')">Profil Usaha</li>
+<li onclick="scrollToSection('tentang')">Tentang Usaha</li>
+<li onclick="scrollToSection('produk')">Produk</li>
+<li onclick="scrollToSection('garansi')">Garansi</li>
+<li onclick="scrollToSection('testimoni')">Testimoni</li>
+<li onclick="scrollToSection('faq')">FAQ</li>
+<li onclick="scrollToSection('pesan')">Pemesenan Online</li>
+</ul>
+<div id="hamburger">&#9776;</div>
+</nav>
+
+<!-- Profil Usaha -->
+<section id="profil">
+<h2 class="section-title">Profil Dewan Farm</h2>
+<p>Dewan Farm adalah peternakan domba di karawang yang didirikan oleh Dhany Dewanto Putra asal klaten jawa tengah, pada tahun 2022 pada tanggal 29 desember, memulai dengan modal terbatas dan 20 ekor domba. Kini berkembang pesat, menjangkau 18 kota di Jawa Barat dengan ratusan ekor domba. Dewan Farm mengedepankan hewan yang bagus dan berkualitas dan  Fokus utamanya adalah kejujuran, kesehatan, dan pelayanan prima bagi setiap pelanggan yang datang ke kandang maupun yang memesan online.</p>
+</section>
+
+<!-- Tentang Usaha -->
+<section id="tentang">
+<h2 class="section-title">Tentang Usaha Dewan Farm</h2>
+<p>Dewan Farm menekankan pada kualitas domba, kesehatan rutin, pakan seimbang, serta pengiriman yang aman. Layanan konsultasi pemeliharaan tersedia agar pelanggan dapat merawat domba dengan baik. Dewan Farm memberikan garansi kesehatan, harga terjangkau, dan layanan profesional. Kami mendukung masyarakat dalam memenuhi kebutuhan qurban, akikah, atau daging berkualitas, menjadi rujukan peternakan terpercaya di Indonesia.</p>
+</section>
+
+<!-- Produk -->
+<section id="produk">
+<h2 class="section-title">Produk Domba</h2>
+<div class="products-container">
+<div class="product-card">
+<img src="garut7.jpeg" alt="Domba A">
+<div class="info"><h3>Domba Garut </h3><p class="price">Rp 3.500.000-9.500.000</p><p class="stock">Stok: 57 Ekor</p><p class="stars">⭐⭐⭐⭐⭐</p></div>
+<div class="wa-link"><a href="https://wa.me/6287721803753" target="_blank">Pesan via WA</a></div>
+</div>
+<div class="product-card">
+<img src="garut2..jpeg" alt="Domba B">
+<div class="info"><h3>Domba bandot </h3><p class="price">Rp 2.900.000-6.650.000</p><p class="stock">Stok: 123 Ekor</p><p class="stars">⭐⭐⭐⭐⭐</p></div>
+<div class="wa-link"><a href="https://wa.me/6287721803753" target="_blank">Pesan via WA</a></div>
+</div>
+<div class="product-card">
+<img src="garut3.jpeg" alt="Domba C">
+<div class="info"><h3>Domba Biang</h3><p class="price">Rp 2.000.000-3.200.000</p><p class="stock">Stok: 145 Ekor</p><p class="stars">⭐⭐⭐⭐⭐</p></div>
+<div class="wa-link"><a href="https://wa.me/6287721803753" target="_blank">Pesan via WA</a></div>
+</div>
+</div>
+</section>
+
+<!-- Garansi -->
+<section id="garansi">
+<h2 class="section-title">Garansi Dewan Farm</h2>
+<div class="guarantees">
+<div class="guarantee-card">Hewan sehat dan terawat</div>
+<div class="guarantee-card">Pengiriman aman dan tepat waktu</div>
+<div class="guarantee-card">Harga sesuai kualitas terbaik</div>
+<div class="guarantee-card">Konsultasi pemeliharaan profesional</div>
+<div class="guarantee-card">Siap Qurban dan Akikah</div>
+<div class="guarantee-card">Kepuasan pelanggan terjamin</div>
+<div class="guarantee-card">Garansi kesehatan domba</div>
+<div class="guarantee-card">Layanan profesional dan cepat</div>
+<div class="guarantee-card">Update info stok rutin</div>
+<div class="guarantee-card">Pendampingan pemeliharaan lengkap</div>
+</div>
+</section>
+
+<!-- Testimoni -->
+<section id="testimoni">
+<h2 class="section-title">Testimoni Pelanggan</h2>
+<div class="testimonials-container">
+<div class="testimonial-card"><p>"Pelayanan cepat, domba sehat dan berkualitas premium, sangat puas dengan layanan Dewan Farm."</p><h4>- pk haji Andi asal puwakarta</h4></div>
+<div class="testimonial-card"><p>"Konsultasi pemeliharaan sangat membantu, pengiriman aman dan cepat, layanan profesional dan ramah."</p><h4>- pak haji Rudi asal cirebon</h4></div>
+<div class="testimonial-card"><p>"Admin membantu dengan sabar, domba berkualitas premium, layanan cepat dan profesional, sangat puas."</p><h4>- pak haji Budi asal bogor</h4></div>
+<div class="testimonial-card"><p>"Domba aman dan sehat, layanan cepat, mudah dihubungi, kualitas terbaik, admin sangat ramah."</p><h4>- pak haji bambang asal karawang</h4></div>
+<div class="testimonial-card"><p>"Pelayanan cepat, domba sesuai pesanan, admin helpful, sangat puas dan pasti kembali lagi."</p><h4>-pak haji Tono asal sukabumi</h4></div>
+<div class="testimonial-card"><p>"Domba sehat, pengiriman tepat waktu, admin responsif, pelayanan profesional, sangat direkomendasikan untuk qurban."</p><h4>- pak haji salin asal karawang</h4></div>
+<div class="testimonial-card"><p>"Kualitas domba premium, layanan cepat, aman, dan ramah, admin sangat membantu, puas sekali."</p><h4>- pak haji Hendra asal subang</h4></div>
+<div class="testimonial-card"><p>"Proses pemesanan mudah, domba sehat, pengiriman cepat, admin responsif dan ramah, puas semua."</p><h4>- pak haji Dian asal cileungsi</h4></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<h2 class="section-title">FAQ</h2>
+<div class="faq-container">
+<div class="faq-item"><h4>Bagaimana cara memesan domba?</h4><p>Kamu bisa pesan melalui WhatsApp atau form online di website kami.</p></div>
+<div class="faq-item"><h4>Apakah ada garansi kesehatan?</h4><p>Ya, setiap domba mendapatkan garansi kesehatan selama 3 hari setelah diterima.</p></div>
+<div class="faq-item"><h4>Metode pembayaran apa saja diterima?</h4><p>Kami menerima transfer bank, e-wallet, dan pembayaran COD sesuai lokasi.</p></div>
+<div class="faq-item"><h4>Apakah tersedia layanan konsultasi?</h4><p>Kami menyediakan konsultasi pemeliharaan domba secara online gratis untuk pelanggan.</p></div>
+<div class="faq-item"><h4>Apakah domba siap Qurban?</h4><p>Semua domba siap Qurban dan Akikah sesuai syarat ukuran dan berat.</p></div>
+</div>
+</section>
+
+<!-- Form Pendaftaran Online -->
+<section id="pesan">
+<h2 class="section-title">Form Pemesanan Online</h2>
+<form id="pendaftaran">
+<div class="form-group"><label>Nama Lengkap</label><input type="text" required placeholder=""></div>
+<div class="form-group"><label>Email</label><input type="email" required placeholder=""></div>
+<div class="form-group"><label>Nomor WhatsApp</label><input type="text" required placeholder=""></div>
+<div class="form-group"><label>Alamat Lengkap</label><textarea required placeholder=""></textarea></div>
+<div class="form-group"><label>Jenis Domba</label><select required><option value="">Pilih jenis</option><option>Biang</option><option>Anakan</option><option>Jantan Dewasa</option></select></div>
+<div class="form-group"><label>Jumlah Domba</label><input type="r" min="1" required></div>
+<div class="form-group"><label>Tanggal Pengiriman</label><input type="" required></div>
+<div class="form-group"><label>Metode Pembayaran</label><select required><option value="">Pilih metode</option><option>Transfer Bank</option><option>COD</option><option>E-wallet</option></select></div>
+<div class="form-group"><label>Keterangan Tambahan</label><textarea placeholder=""></textarea></div>
+<div class="form-group"><label>Setuju Syarat dan Ketentuan</label><input type="" required> Saya menyetujui</div>
+<button type="submit">Daftar Sekarang</button>
+</form>
+</section>
+
+<!-- Footer -->
+<footer>
+</footer>
+
+<script>
+// Smooth scroll
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+document.getElementById('hamburger').onclick = function(){document.getElementById('nav-links').classList.toggle('show');};
+
+// FAQ toggle
+const faqs = document.querySelectorAll('.faq-item h4');
+faqs.forEach(faq => faq.addEventListener('click', ()=>{
+const p = faq.nextElementSibling; p.style.display = (p.style.display==='block')?'none':'block';
+}));
+
+// Section animation on scroll
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+sections.forEach(sec=>{
+if(window.scrollY + window.innerHeight > sec.offsetTop + 100){sec.classList.add('visible');}});});
+
+// Form submit
+document.getElementById('pendaftaran').addEventListener('submit', function(e){
+e.preventDefault(); alert('Pendaftaran berhasil! Admin akan menghubungi Anda segera.'); this.reset();});
+</script>
+
+</body>
+</html>
